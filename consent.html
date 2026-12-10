@@ -46,7 +46,7 @@ p{color:var(--mut);font-size:16px;line-height:1.7;margin-top:10px}
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
   // Public project URL (also inside the app and the connector address).
-  const SUPABASE_URL = '__SUPABASE_URL__';
+  const SUPABASE_URL = 'https://vnlxoikaweqnajbhmjfw.supabase.co';
   const id = new URLSearchParams(location.search).get('authorization_id');
   const body = document.getElementById('body');
   const fail = (ar, en) => { body.innerHTML = `<p class="err">${ar}</p><p class="en">${en}</p>`; };
