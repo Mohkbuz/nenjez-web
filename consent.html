@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ربط ننجز مع Claude</title>
+<style>
+@font-face{font-family:Head;src:url(fonts/alexandria-arabic-800-normal.woff2);font-weight:800}
+@font-face{font-family:Body;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Body;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2);font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:Body;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:Body;src:url(fonts/ibm-plex-sans-arabic-latin-500-normal.woff2);font-weight:500;unicode-range:U+0000-00FF}
+:root{--g:#50C878;--gd:#2E9E5B;--ink:#0F1A14;--mut:#5B6B62;--line:#E3EAE5;--soft:#F6F8F7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Body,system-ui,sans-serif;background:var(--soft);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:#fff;border-radius:24px;max-width:440px;width:100%;padding:32px 28px;box-shadow:0 10px 40px rgba(15,26,20,.08);text-align:center}
+.logo{width:76px;height:76px;border-radius:20px;background:var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 18px}
+.logo span{font-family:Head;font-weight:800;font-size:23px;color:var(--ink);line-height:1}
+h1{font-family:Head;font-weight:800;font-size:24px;line-height:1.35}
+p{color:var(--mut);font-size:16px;line-height:1.7;margin-top:10px}
+.btn{display:block;background:var(--g);color:#fff;text-decoration:none;font-weight:500;font-size:18px;border-radius:14px;padding:15px;margin-top:24px}
+.qr{margin:22px auto 0;padding:12px;border:1.5px solid var(--line);border-radius:16px;display:inline-block;background:#fff}
+.qr img,.qr canvas{display:block;width:180px;height:180px;image-rendering:pixelated}
+.wait{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;color:var(--mut);font-size:15px}
+.spin{width:18px;height:18px;border:2.5px solid var(--line);border-top-color:var(--g);border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.en{direction:ltr;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:#8A9890;line-height:1.6}
+.err{color:#C0392B}
+.desk{display:none}
+@media (hover:hover) and (pointer:fine){.desk{display:block}.mob{display:none}}
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <div class="logo"><span>ننجز</span><svg width="30" height="15" viewBox="0 0 44 22"><path d="M5 10 L16 18 L39 4" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h1>ربط ننجز مع Claude</h1>
+  <div id="body">
+    <p class="mob">افتح تطبيق ننجز ووافق، وبعدها ارجع هنا.</p>
+    <p class="desk">امسح الرمز بكاميرا جوالك عشان يفتح تطبيق ننجز، ووافق من هناك.</p>
+    <a class="btn mob" id="open" href="#">افتح ننجز للموافقة</a>
+    <div class="qr desk" id="qr"></div>
+    <div class="wait"><div class="spin"></div><span>ننتظر موافقتك في التطبيق…</span></div>
+    <p class="en">Open the Nenjez app on your phone and tap <b>Allow</b> to let Claude manage your tasks. This page continues automatically.</p>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+  // Public project URL (also inside the app and the connector address).
+  const SUPABASE_URL = '__SUPABASE_URL__';
+  const id = new URLSearchParams(location.search).get('authorization_id');
+  const body = document.getElementById('body');
+  const fail = (ar, en) => { body.innerHTML = `<p class="err">${ar}</p><p class="en">${en}</p>`; };
+
+  if (!id || !/^[A-Za-z0-9_-]{8,200}$/.test(id)) {
+    fail('الرابط ناقص. ارجع لـ Claude وابدأ الربط من جديد.', 'This link is incomplete. Go back to Claude and connect again.');
+  } else {
+    const deep = 'tasked://connect-claude?authorization_id=' + encodeURIComponent(id);
+    document.getElementById('open').href = deep;
+    try {
+      const q = qrcode(0, 'M'); q.addData(deep); q.make();
+      document.getElementById('qr').innerHTML = q.createImgTag(6, 0);
+    } catch (e) { /* QR is optional */ }
+
+    const started = Date.now();
+    const poll = async () => {
+      if (Date.now() - started > 10 * 60 * 1000) {
+        return fail('انتهت المهلة. ارجع لـ Claude وابدأ الربط من جديد.', 'This request expired. Go back to Claude and connect again.');
+      }
+      try {
+        const r = await fetch(`${SUPABASE_URL}/functions/v1/oauth-bridge/status?authorization_id=${encodeURIComponent(id)}`);
+        const d = await r.json();
+        if (d.redirect_url) { location.replace(d.redirect_url); return; }
+      } catch (e) { /* keep trying */ }
+      setTimeout(poll, 2000);
+    };
+    poll();
+  }
+</script>
+</body>
+</html>
