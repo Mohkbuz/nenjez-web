@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ربط ننجز مع Claude</title>
+<title>ربط ننجز مع Claude · Connect Nenjez to Claude</title>
 <style>
 @font-face{font-family:Head;src:url(fonts/alexandria-arabic-800-normal.woff2);font-weight:800}
 @font-face{font-family:Body;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2);font-weight:400}
@@ -17,59 +17,156 @@ body{font-family:Body,system-ui,sans-serif;background:var(--soft);color:var(--in
 .logo{width:76px;height:76px;border-radius:20px;background:var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 18px}
 .logo span{font-family:Head;font-weight:800;font-size:23px;color:var(--ink);line-height:1}
 h1{font-family:Head;font-weight:800;font-size:24px;line-height:1.35}
-p{color:var(--mut);font-size:16px;line-height:1.7;margin-top:10px}
-.btn{display:block;background:var(--g);color:#fff;text-decoration:none;font-weight:500;font-size:18px;border-radius:14px;padding:15px;margin-top:24px}
-.qr{margin:22px auto 0;padding:12px;border:1.5px solid var(--line);border-radius:16px;display:inline-block;background:#fff}
-.qr img,.qr canvas{display:block;width:180px;height:180px;image-rendering:pixelated}
-.wait{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;color:var(--mut);font-size:15px}
-.spin{width:18px;height:18px;border:2.5px solid var(--line);border-top-color:var(--g);border-radius:50%;animation:s 1s linear infinite}
-@keyframes s{to{transform:rotate(360deg)}}
-.en{direction:ltr;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:#8A9890;line-height:1.6}
-.err{color:#C0392B}
+p{color:var(--mut);font-size:15.5px;line-height:1.7;margin-top:10px}
+.en{direction:ltr;font-size:13px;color:#8A9890;line-height:1.5;margin-top:4px}
+form{margin-top:22px;text-align:start}
+label{display:block;font-size:13.5px;color:var(--mut);margin:12px 2px 6px}
+input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);direction:ltr;text-align:left}
+input:focus{outline:none;border-color:var(--g)}
+.btn{display:block;width:100%;border:0;cursor:pointer;background:var(--g);color:#fff;text-decoration:none;font:inherit;font-weight:500;font-size:17px;border-radius:14px;padding:14px;margin-top:18px}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.err{color:#C0392B;font-size:14px;margin-top:12px;min-height:1px}
+.or{display:flex;align-items:center;gap:12px;color:#8A9890;font-size:13px;margin:26px 0 4px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.alt{font-size:14.5px}
+.qr{margin:16px auto 0;padding:10px;border:1.5px solid var(--line);border-radius:16px;display:inline-block;background:#fff}
+.qr img{display:block;width:150px;height:150px;image-rendering:pixelated}
+.who{background:var(--soft);border-radius:14px;padding:12px;margin-top:18px;font-size:15px}
+ul.can{text-align:start;margin:14px 6px 0;color:var(--mut);font-size:14.5px;line-height:1.8;padding-inline-start:18px}
 .desk{display:none}
-@media (hover:hover) and (pointer:fine){.desk{display:block}.mob{display:none}}
+@media (hover:hover) and (pointer:fine){.desk{display:inline-block}.mob{display:none}}
+.hide{display:none}
 </style>
 </head>
 <body>
-<main class="card" id="card">
+<main class="card">
   <div class="logo"><span>ننجز</span><svg width="30" height="15" viewBox="0 0 44 22"><path d="M5 10 L16 18 L39 4" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <h1>ربط ننجز مع Claude</h1>
-  <div id="body">
-    <p class="mob">افتح تطبيق ننجز ووافق، وبعدها ارجع هنا.</p>
-    <p class="desk">امسح الرمز بكاميرا جوالك عشان يفتح تطبيق ننجز، ووافق من هناك.</p>
-    <a class="btn mob" id="open" href="#">افتح ننجز للموافقة</a>
+  <p class="en">Connect Nenjez to Claude</p>
+
+  <!-- Step 1: sign in -->
+  <section id="signin">
+    <p>سجّل دخولك بحساب ننجز.</p>
+    <p class="en">Sign in with your Nenjez account.</p>
+    <form id="form" autocomplete="on">
+      <label for="email">الإيميل أو @اسم المستخدم · Email or @username</label>
+      <input id="email" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="pw">كلمة المرور · Password</label>
+      <input id="pw" name="password" type="password" autocomplete="current-password" required>
+      <button class="btn" id="go" type="submit">تسجيل الدخول · Sign in</button>
+      <div class="err" id="err"></div>
+    </form>
+
+    <div class="or">أو · or</div>
+    <p class="alt">دخلت بحساب Apple؟ وافق من تطبيق ننجز على جوالك.</p>
+    <p class="en">Signed in with Apple? Approve in the Nenjez app on your iPhone.</p>
+    <a class="btn ghost mob" id="open" href="#">افتح ننجز · Open Nenjez</a>
     <div class="qr desk" id="qr"></div>
-    <div class="wait"><div class="spin"></div><span>ننتظر موافقتك في التطبيق…</span></div>
-    <p class="en">Open the Nenjez app on your phone and tap <b>Allow</b> to let Claude manage your tasks. This page continues automatically.</p>
-  </div>
+  </section>
+
+  <!-- Step 2: allow -->
+  <section id="allow" class="hide">
+    <div class="who" id="who"></div>
+    <p>تسمح لـ <b id="client">Claude</b> يستخدم حسابك في ننجز؟</p>
+    <p class="en">Allow <span id="client-en">Claude</span> to use your Nenjez account?</p>
+    <ul class="can">
+      <li>يقرأ قوائمك ومهامك · Read your lists and tasks</li>
+      <li>يضيف ويعدّل المهام ويعلّمها خلصت · Add, edit and complete tasks</li>
+      <li>يعلّق وينكز الأعضاء · Comment and nudge members</li>
+    </ul>
+    <p class="en">Only when you ask it to. You can disconnect anytime from Claude's settings.</p>
+    <div class="row">
+      <button class="btn ghost" id="deny" type="button">مو الحين · Not now</button>
+      <button class="btn" id="ok" type="button">اسمح · Allow</button>
+    </div>
+    <div class="err" id="err2"></div>
+  </section>
+
+  <!-- End states -->
+  <section id="end" class="hide"><p id="endAr"></p><p class="en" id="endEn"></p></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
-  // Public project URL (also inside the app and the connector address).
+  // Public values (also inside the app): project URL and publishable key.
   const SUPABASE_URL = 'https://vnlxoikaweqnajbhmjfw.supabase.co';
+  const KEY = 'sb_publishable_ciRot4OYwa1C4TbSwRtuUg_XXnaiAIG';
   const id = new URLSearchParams(location.search).get('authorization_id');
-  const body = document.getElementById('body');
-  const fail = (ar, en) => { body.innerHTML = `<p class="err">${ar}</p><p class="en">${en}</p>`; };
+  const $ = (x) => document.getElementById(x);
+  const show = (sec) => ['signin', 'allow', 'end'].forEach((s) => $(s).classList.toggle('hide', s !== sec));
+  const end = (ar, en, bad) => { show('end'); $('endAr').textContent = ar; $('endEn').textContent = en; $('endAr').className = bad ? 'err' : ''; };
+  let token = null;
+  let done = false;
+
+  async function api(path, opts = {}) {
+    const r = await fetch(SUPABASE_URL + path, {
+      ...opts,
+      headers: { apikey: KEY, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) },
+    });
+    const body = await r.json().catch(() => ({}));
+    return { ok: r.ok, status: r.status, body };
+  }
+
+  function go(url) { done = true; location.replace(url); }
 
   if (!id || !/^[A-Za-z0-9_-]{8,200}$/.test(id)) {
-    fail('الرابط ناقص. ارجع لـ Claude وابدأ الربط من جديد.', 'This link is incomplete. Go back to Claude and connect again.');
+    end('الرابط ناقص. ارجع لـ Claude وابدأ الربط من جديد.', 'This link is incomplete. Go back to Claude and connect again.', true);
   } else {
-    const deep = 'tasked://connect-claude?authorization_id=' + encodeURIComponent(id);
-    document.getElementById('open').href = deep;
-    try {
-      const q = qrcode(0, 'M'); q.addData(deep); q.make();
-      document.getElementById('qr').innerHTML = q.createImgTag(6, 0);
-    } catch (e) { /* QR is optional */ }
+    // Path 1: sign in here.
+    $('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('err').textContent = '';
+      $('go').disabled = true;
+      try {
+        let login = $('email').value.trim();
+        if (!login.includes('@') || login.startsWith('@')) {
+          const r = await api('/rest/v1/rpc/resolve_username_to_email', { method: 'POST', body: JSON.stringify({ lookup_username: login }) });
+          if (!r.ok || !r.body) throw new Error('user');
+          login = r.body;
+        }
+        const r = await api('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email: login, password: $('pw').value }) });
+        if (!r.ok || !r.body.access_token) throw new Error('creds');
+        token = r.body.access_token;
+        const d = await api('/auth/v1/oauth/authorizations/' + encodeURIComponent(id));
+        if (d.body && d.body.redirect_url) return go(d.body.redirect_url); // already allowed before
+        if (!d.ok) return end('انتهت صلاحية الطلب. ارجع لـ Claude وابدأ الربط من جديد.', 'This request has expired. Go back to Claude and connect again.', true);
+        const name = (d.body.client && (d.body.client.name || d.body.client.client_name)) || 'Claude';
+        $('client').textContent = name; $('client-en').textContent = name;
+        $('who').textContent = (r.body.user && r.body.user.email) || '';
+        show('allow');
+      } catch (err) {
+        $('err').textContent = 'الإيميل/اسم المستخدم أو كلمة المرور غلط · Wrong email/username or password';
+      } finally {
+        $('go').disabled = false;
+      }
+    });
 
+    async function decide(approve) {
+      $('ok').disabled = $('deny').disabled = true;
+      $('err2').textContent = '';
+      const r = await api('/auth/v1/oauth/authorizations/' + encodeURIComponent(id) + '/consent', {
+        method: 'POST', body: JSON.stringify({ action: approve ? 'approve' : 'deny' }),
+      });
+      if (r.body && r.body.redirect_url) return go(r.body.redirect_url);
+      $('ok').disabled = $('deny').disabled = false;
+      $('err2').textContent = 'صار خطأ، جرّب مرة ثانية · Something went wrong, try again';
+    }
+    $('ok').addEventListener('click', () => decide(true));
+    $('deny').addEventListener('click', () => decide(false));
+
+    // Path 2: approve in the iPhone app (Apple sign-in accounts have no password).
+    const deep = 'tasked://connect-claude?authorization_id=' + encodeURIComponent(id);
+    $('open').href = deep;
+    try { const q = qrcode(0, 'M'); q.addData(deep); q.make(); $('qr').innerHTML = q.createImgTag(5, 0); } catch (e) { /* optional */ }
     const started = Date.now();
     const poll = async () => {
-      if (Date.now() - started > 10 * 60 * 1000) {
-        return fail('انتهت المهلة. ارجع لـ Claude وابدأ الربط من جديد.', 'This request expired. Go back to Claude and connect again.');
-      }
+      if (done) return;
+      if (Date.now() - started > 10 * 60 * 1000) return;
       try {
         const r = await fetch(`${SUPABASE_URL}/functions/v1/oauth-bridge/status?authorization_id=${encodeURIComponent(id)}`);
         const d = await r.json();
-        if (d.redirect_url) { location.replace(d.redirect_url); return; }
+        if (d.redirect_url) return go(d.redirect_url);
       } catch (e) { /* keep trying */ }
       setTimeout(poll, 2000);
     };

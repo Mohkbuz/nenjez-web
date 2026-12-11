@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nenjez for Claude – setup and usage</title>
+<style>
+@font-face{font-family:Head;src:url(fonts/alexandria-arabic-800-normal.woff2);font-weight:800}
+@font-face{font-family:Body;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Body;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2);font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:Body;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+:root{--g:#50C878;--gd:#2E9E5B;--ink:#0F1A14;--mut:#5B6B62;--line:#E3EAE5;--soft:#F6F8F7}
+*{box-sizing:border-box}
+body{font-family:Body,system-ui,sans-serif;background:var(--soft);color:var(--ink);margin:0;padding:32px 20px;line-height:1.75}
+main{max-width:760px;margin:0 auto;background:#fff;border-radius:24px;padding:36px 32px;box-shadow:0 10px 40px rgba(15,26,20,.06)}
+h1{font-family:Head;font-weight:800;font-size:28px;line-height:1.3;margin:0 0 6px}
+h2{font-family:Head;font-weight:800;font-size:20px;margin:32px 0 8px}
+p,li{color:#2B3A31;font-size:16px}
+.mut{color:var(--mut)}
+a{color:var(--gd)}
+code{background:var(--soft);padding:2px 7px;border-radius:6px;font-size:14px}
+.ex{background:var(--soft);border-radius:14px;padding:14px 16px;margin:10px 0}
+.ex b{display:block;margin-bottom:4px}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+[dir=ltr]{direction:ltr;text-align:left}
+nav{font-size:14px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="./">Nenjez</a> · <a href="privacy.html">Privacy</a> · <a href="#ar">العربية</a></nav>
+<h1>Nenjez for Claude</h1>
+<p class="mut">Nenjez (ننجز) is a shared task-list app for families and teams. The Nenjez connector lets Claude read and manage your lists and tasks for you: add and assign tasks, set due dates and reminders, tick things off, comment, chat with your list and nudge the people a task is for.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>A free Nenjez account. Get the iPhone app from the <a href="https://apps.apple.com/app/id6761251959">App Store</a> and sign up.</li>
+<li>Claude on the web, desktop or mobile.</li>
+</ul>
+
+<h2>Connect</h2>
+<ol>
+<li>In Claude, open <b>Customize → Connectors</b> and search for <b>Nenjez</b>.</li>
+<li>Select <b>Connect</b>. A Nenjez sign-in page opens.</li>
+<li>Sign in with your Nenjez email (or @username) and password, then choose <b>Allow</b>. If you created your account with <i>Sign in with Apple</i>, use <b>Open Nenjez</b> (or scan the code on a computer) and tap <b>Allow</b> in the app.</li>
+<li>You're back in Claude and connected. Claude only acts on your tasks when you ask it to.</li>
+</ol>
+
+<h2>Examples</h2>
+<div class="ex"><b>"What do I have to do today?"</b>Claude reads your open tasks across all your lists, including overdue ones, and summarizes them.</div>
+<div class="ex"><b>"Add milk and bread to Home groceries for tomorrow at 5 pm, assign it to Sara and remind her an hour before."</b>Claude creates the task with the right category, due time, assignee and reminder.</div>
+<div class="ex"><b>"Mark the dentist appointment as done and nudge Faisal about the oil change."</b>Claude completes the task and sends Faisal a push nudge.</div>
+<div class="ex"><b>"Plan our Ramadan prep list with subtasks and split it between me and Noura."</b>Claude creates the tasks, adds subtasks and assigns them.</div>
+
+<h2>What the connector can do</h2>
+<ul>
+<li><b>Read:</b> your lists, tasks (with due dates, reminders, repeat rules, assignees), subtasks, comments, list members, list chat and your notifications.</li>
+<li><b>Write:</b> create, edit, complete or reopen tasks; add subtasks and comments; create and edit lists; invite people; send chat messages, reactions and nudges.</li>
+<li><b>Delete:</b> tasks, subtasks and lists — Claude asks you before it deletes anything.</li>
+</ul>
+<p class="mut">The connector uses your own account, so it sees exactly what you see in the app and nothing more.</p>
+
+<h2>Disconnect</h2>
+<p>In Claude, open <b>Customize → Connectors → Nenjez</b> and select <b>Disconnect</b>. Deleting your Nenjez account (in the app: Profile → Delete account) also removes the connection and all your data.</p>
+
+<h2>Privacy and support</h2>
+<p>Read the <a href="privacy.html">privacy policy</a>. Questions or problems: <a href="mailto:Mohkbuz@gmail.com">Mohkbuz@gmail.com</a>.</p>
+
+<hr>
+<section id="ar" dir="rtl" lang="ar">
+<h1>ننجز مع Claude</h1>
+<p class="mut">ننجز تطبيق قوائم مهام مشتركة للعائلة والفريق. موصل ننجز يخلي Claude يقرأ قوائمك ومهامك ويديرها عنك: يضيف المهام ويسندها، ويحدد المواعيد والتذكيرات، ويعلّمها خلصت، ويعلّق، وينكز المسؤول عنها.</p>
+<h2>طريقة الربط</h2>
+<ol>
+<li>في Claude افتح <b>Customize ← Connectors</b> وابحث عن <b>Nenjez</b>.</li>
+<li>اضغط <b>Connect</b>، وتفتح لك صفحة دخول ننجز.</li>
+<li>سجّل دخولك بالإيميل أو اسم المستخدم وكلمة المرور، واضغط <b>اسمح</b>. وإذا حسابك بـ Apple، اضغط <b>افتح ننجز</b> ووافق من التطبيق.</li>
+<li>ترجع لـ Claude وتصير مربوط.</li>
+</ol>
+<h2>أمثلة</h2>
+<div class="ex"><b>«وش علي اليوم؟»</b>يجمع لك مهامك المفتوحة والمتأخرة من كل القوائم.</div>
+<div class="ex"><b>«أضف حليب وخبز في مقاضي البيت بكرة الساعة ٥، لسارة، وذكّرها قبلها بساعة»</b>يضيف المهمة بالموعد والتذكير ويسندها.</div>
+<div class="ex"><b>«علّم موعد الأسنان خلص، وانكز فيصل على تغيير الزيت»</b>يخلّص المهمة ويرسل نكزة لفيصل.</div>
+<h2>إلغاء الربط</h2>
+<p>من Claude: <b>Customize ← Connectors ← Nenjez</b> ثم <b>Disconnect</b>.</p>
+<p>الخصوصية: <a href="privacy.html">سياسة الخصوصية</a> · التواصل: <a href="mailto:Mohkbuz@gmail.com">Mohkbuz@gmail.com</a></p>
+</section>
+</main>
+</body>
+</html>
